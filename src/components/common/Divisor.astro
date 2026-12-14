@@ -1,0 +1,43 @@
+---
+interface Props {
+    spacing?: "2" | "4" | "6" | "8" | "10" | "12" | "16" | "20";
+    color?: "default" | "brand" | "orange" | "coral";
+}
+
+const { spacing = "8", color = "default" } = Astro.props;
+
+const SPACINGCLASSES = {
+    "2": "my-2",
+    "4": "my-4",
+    "6": "my-6",
+    "8": "my-8",
+    "10": "my-10",
+    "12": "my-8 sm:my-12",
+    "16": "my-8 sm:my-16",
+    "20": "my-8 sm:my-20",
+};
+
+const colorClasses = {
+    default: "before:bg-gray-300",
+    brand: "before:bg-brand-mint",
+    orange: "before:bg-brand-orange",
+    coral: "before:bg-brand-coral",
+};
+
+const colorDarkClasses = {
+    default: "dark:before:bg-gray-700",
+    brand: "dark:before:bg-brand-mint",
+    orange: "dark:before:bg-brand-orange",
+    coral: "dark:before:bg-brand-coral",
+};
+---
+
+<div
+    class:list={[
+        SPACINGCLASSES[spacing],
+        "relative py-3 before:absolute before:left-0 before:right-0 before:top-1/2 before:h-0.5",
+        colorClasses[color],
+        colorDarkClasses[color],
+    ]}
+>
+</div>

@@ -1,0 +1,223 @@
+---
+import { UserCheck, Mail } from "@lucide/astro";
+import { Icon } from "astro-icon/components";
+
+const emailUser = "ludwi.i.ortiz.s";
+const emailDomain = "gmail.com";
+---
+
+<section id="contact" class="mb-12 transition-colors scroll-mt-28 sm:mb-30 sm:scroll-mt-32">
+    <h2
+        class="text-2xl sm:text-3xl font-extrabold font-heading text-light-title dark:text-white tracking-tight mb-8"
+    >
+        Contacto
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-5 flex justify-center">
+            <figure
+                aria-label="Terminal con información de contacto"
+                class="w-full max-w-sm overflow-hidden rounded-2xl border border-light-border bg-light-card shadow-xl dark:border-dark-border dark:bg-[#0f1416] dark:shadow-2xl"
+            >
+                <!-- Barra de ventana -->
+                <div
+                    class="flex items-center gap-2 border-b border-light-border bg-light-surface px-4 py-2.5 dark:border-white/10 dark:bg-white/5"
+                    aria-hidden="true"
+                >
+                    <span class="size-2.5 rounded-full bg-brand-coral"></span>
+                    <span class="size-2.5 rounded-full bg-brand-orange"></span>
+                    <span
+                        class="size-2.5 rounded-full bg-brand-teal-strong dark:bg-brand-teal"
+                    ></span>
+                    <span
+                        class="ml-auto font-mono text-[10px] text-slate-600 dark:text-slate-400"
+                        >contact.sh</span
+                    >
+                </div>
+
+                <!-- Cuerpo -->
+                <div
+                    class="space-y-3 p-4 font-mono text-[11px] leading-relaxed text-slate-600 sm:p-5 sm:text-[13px] dark:text-slate-400"
+                >
+                    <p>
+                        <span class="text-teal-700 dark:text-brand-teal">$</span>
+                        <span class="ml-1.5 text-slate-900 dark:text-slate-200"
+                            >curl -s /api/contact</span
+                        >
+                    </p>
+
+                    <div class="space-y-0.5">
+                        <p>
+                            <span class="text-slate-500 dark:text-slate-400"
+                                >HTTP/</span
+                            >
+                            <span class="text-teal-700 dark:text-brand-teal"
+                                >2 200 OK</span
+                            >
+                        </p>
+                        <p>
+                            <span class="text-slate-500 dark:text-slate-400"
+                                >content-type:</span
+                            >
+                            <span class="text-slate-700 dark:text-slate-200"
+                                >application/json</span
+                            >
+                        </p>
+                    </div>
+
+                    <pre class="whitespace-pre-wrap break-words"><span class="text-slate-500 dark:text-slate-400">&#123;</span>
+  <span class="text-teal-700 dark:text-brand-teal">"rol"</span>: <span class="text-orange-700 dark:text-brand-orange">"Backend Developer"</span>,
+  <span class="text-teal-700 dark:text-brand-teal">"estado"</span>: <span class="text-orange-700 dark:text-brand-orange">"disponible"</span>,
+  <span class="text-teal-700 dark:text-brand-teal">"foco"</span>: <span class="text-orange-700 dark:text-brand-orange">"APIs y bases de datos"</span>,
+  <span class="text-teal-700 dark:text-brand-teal">"respuesta"</span>: <span class="text-orange-700 dark:text-brand-orange">"&lt; 24 h"</span>
+<span class="text-slate-500 dark:text-slate-400">&#125;</span></pre>
+
+                    <p>
+                        <span class="text-teal-700 dark:text-brand-teal">$</span>
+                        <span
+                            class="ml-1 inline-block h-3.5 w-2 translate-y-0.5 animate-pulse bg-teal-700 dark:bg-brand-teal"
+                            aria-hidden="true"></span>
+                    </p>
+                </div>
+            </figure>
+        </div>
+
+        <div class="md:col-span-7">
+            <div
+                class="bg-light-surface dark:bg-dark-card rounded-2xl p-5 border border-light-border dark:border-dark-border shadow-inner text-center space-y-6 sm:p-8"
+            >
+                <h3
+                    class="text-xl font-bold text-light-title dark:text-white font-heading"
+                >
+                    Conecta conmigo
+                </h3>
+
+                <div class="flex items-center justify-center gap-4 sm:gap-6">
+                    <!-- GitHub -->
+                    <a
+                        href="https://github.com/Ludwig-Ivan"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-14 h-14 rounded-full bg-light-card dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-md flex items-center justify-center text-brand-teal-strong hover:bg-brand-teal-strong dark:text-brand-teal dark:hover:bg-brand-teal hover:text-white transition-all transform hover:-translate-y-1"
+                        title="GitHub"
+                        aria-label="GitHub"
+                    >
+                        <Icon name={"mdi:github"} class="w-12 h-12" />
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a
+                        href="https://www.linkedin.com/in/ludwig-ortiz"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-14 h-14 rounded-full bg-light-card dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-md flex items-center justify-center text-brand-orange hover:bg-brand-orange hover:text-white transition-all transform hover:-translate-y-1"
+                        title="LinkedIn"
+                        aria-label="LinkedIn"
+                    >
+                        <Icon name={"mdi:linkedin"} class="w-10 h-10" />
+                    </a>
+
+                    <!-- Email -->
+                    <button
+                        id="email-reveal"
+                        type="button"
+                        data-user={emailUser}
+                        data-domain={emailDomain}
+                        class="w-14 h-14 rounded-full bg-light-card dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-md flex items-center justify-center text-brand-coral hover:bg-brand-coral hover:text-white transition-all transform hover:-translate-y-1"
+                        title="Mostrar correo"
+                        aria-label="Mostrar correo electrónico"
+                    >
+                        <Mail class="w-10 h-10" />
+                    </button>
+                </div>
+
+                <div
+                    id="email-container"
+                    class="hidden flex-col items-center gap-3 pt-2"
+                >
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button
+                            id="email-copy"
+                            type="button"
+                            class="flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-teal-strong text-white hover:opacity-85 transition-all text-sm font-semibold"
+                        >
+                            <Icon name="mdi:content-copy" class="w-4 h-4" />
+                            <span>Copiar correo</span>
+                        </button>
+
+                        <a
+                            id="email-send"
+                            href="#"
+                            class="flex items-center gap-2 px-4 py-2 rounded-lg border border-light-border dark:border-dark-border text-light-title dark:text-white hover:bg-light-card dark:hover:bg-dark-surface transition-all text-sm font-semibold"
+                        >
+                            <Mail class="w-4 h-4" />
+                            Enviar correo
+                        </a>
+                    </div>
+
+                    <span
+                        id="email-status"
+                        role="status"
+                        aria-live="polite"
+                        class="text-xs text-brand-teal-strong dark:text-brand-teal"
+                    ></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const revealButton =
+        document.querySelector<HTMLButtonElement>("#email-reveal");
+
+    const emailContainer =
+        document.querySelector<HTMLDivElement>("#email-container");
+
+    const copyButton = document.querySelector<HTMLButtonElement>("#email-copy");
+
+    const sendButton = document.querySelector<HTMLAnchorElement>("#email-send");
+
+    const status = document.querySelector<HTMLSpanElement>("#email-status");
+
+    if (revealButton && emailContainer && copyButton && sendButton && status) {
+        const user = revealButton.dataset.user!;
+        const domain = revealButton.dataset.domain!;
+        const email = `${user}@${domain}`;
+
+        // Revelar correo
+        revealButton.addEventListener("click", () => {
+            sendButton.href = `mailto:${email}`;
+
+            emailContainer.classList.remove("hidden");
+            emailContainer.classList.add("flex");
+
+            revealButton.setAttribute("aria-label", "Correo revelado");
+            revealButton.classList.add("opacity-60");
+        });
+
+        // Copiar correo
+        copyButton.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(email);
+
+                const originalText = copyButton.innerHTML;
+
+                copyButton.innerHTML = `
+                    <span>✓</span>
+                    <span>Copiado</span>
+                `;
+
+                status.textContent = "Correo copiado al portapapeles.";
+
+                setTimeout(() => {
+                    copyButton.innerHTML = originalText;
+                    status.textContent = "";
+                }, 2000);
+            } catch {
+                status.textContent =
+                    "No fue posible copiar. Selecciona el correo manualmente.";
+            }
+        });
+    }
+</script>

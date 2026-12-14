@@ -1,0 +1,51 @@
+---
+import { User } from "@lucide/astro";
+import ArquitectureDiagram from "./ArquitectureDiagram.astro";
+---
+
+<section id="about" class="my-12 transition-colors scroll-mt-28 sm:my-24 sm:scroll-mt-32">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="order-2 md:order-1 md:col-span-5 flex justify-center">
+            <ArquitectureDiagram />
+        </div>
+        <div class="order-1 md:order-2 md:col-span-7 space-y-5">
+            <h2
+                class="text-2xl sm:text-3xl font-extrabold font-heading text-title tracking-tight"
+            >
+                Sobre mi
+            </h2>
+            <p class="text-title/70 text-sm sm:text-base leading-relaxed">
+                Soy estudiante de Ingeniería en Sistemas Computacionales en el Instituto
+                Tecnológico de Jiquilpan, orientado al desarrollo backend y la
+                arquitectura de software. Me enfoco en el diseño de <span
+                    class="text-brand-teal font-bold transition-all"
+                    >APIs REST</span
+                >, el <span class="text-brand-orange font-bold">modelado de bases de datos</span> y la <span
+                    class="text-brand-coral font-bold"
+                    >integración de servicios</span
+                >.
+                <br />
+                <br />
+                He participado en proyectos que abarcan distintas etapas del desarrollo
+                de software, desde el <span
+                    class="text-brand-teal font-bold transition-all"
+                    >diseño de bases de datos</span
+                > y la <span class="text-brand-orange font-bold"
+                    >implementación de servicios backend</span
+                > hasta la <span class="text-brand-coral font-bold"
+                    >integración</span
+                >, <span class="text-brand-coral font-bold"
+                    >contenedorización</span
+                > y <span class="text-brand-coral font-bold"
+                    >pruebas automatizadas</span
+                >. Cuento además con experiencia complementaria en frontend para
+                conectar las interfaces con los servicios.
+                <br />
+                <br />
+                Actualmente busco mi primera oportunidad profesional en desarrollo
+                backend, donde pueda aportar en el diseño de servicios y bases de datos,
+                y seguir creciendo dentro de un equipo de ingeniería.
+            </p>
+        </div>
+    </div>
+</section>

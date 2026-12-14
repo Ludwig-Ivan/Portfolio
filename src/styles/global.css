@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================
+   1. DESIGN TOKENS
+   Valores originales del sistema de diseño
+======================================== */
+
+@theme {
+    /* Brand */
+    --color-brand-teal: var(--color-teal-300);
+    --color-brand-teal-strong: var(--color-teal-500);
+    --color-brand-orange: #e68845;
+    --color-brand-coral: #e64f45;
+
+    /* Dark palette */
+    --color-dark-bg: #0f1416;
+    --color-dark-card: #161e21;
+    --color-dark-surface: #1e282c;
+    --color-dark-border: #2a363b;
+    --color-dark-text: #94a3b8;
+    --color-dark-title: #ffffff;
+
+    /* Light palette */
+    --color-light-bg: #f8fafc;
+    --color-light-card: #ffffff;
+    --color-light-surface: #f1f5f9;
+    --color-light-border: #e2e8f0;
+    --color-light-text: #475569;
+    --color-light-title: #0f172a;
+
+    /* Typography */
+    --font-heading: "Inter", sans-serif;
+    --font-body: "Inter", sans-serif;
+}
+
+/* ========================================
+   2. SEMANTIC TOKENS
+   Valores que cambian según el tema
+======================================== */
+
+@layer theme {
+
+    :root,
+    .dark {
+        color-scheme: dark;
+
+        --background: var(--color-dark-bg);
+        --foreground: var(--color-dark-title);
+        --text: var(--color-dark-text);
+
+        --surface: var(--color-dark-surface);
+        --card: var(--color-dark-card);
+        --border: var(--color-dark-border);
+
+        --primary: var(--color-brand-teal);
+        --accent: var(--color-brand-orange);
+        --title: var(--color-dark-title);
+    }
+
+    .light {
+        color-scheme: light;
+
+        --background: var(--color-light-bg);
+        --foreground: var(--color-light-title);
+        --text: var(--color-light-text);
+
+        --surface: var(--color-light-surface);
+        --card: var(--color-light-card);
+        --border: var(--color-light-border);
+
+        --primary: var(--color-brand-teal);
+        --accent: var(--color-brand-orange);
+        --title: var(--color-light-title);
+    }
+}
+
+/* ========================================
+   3. TAILWIND SEMANTIC UTILITIES
+   Conecta los tokens con Tailwind
+======================================== */
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-text: var(--text);
+
+    --color-surface: var(--surface);
+    --color-card: var(--card);
+    --color-border: var(--border);
+
+    --color-primary: var(--primary);
+    --color-accent: var(--accent);
+    --color-title: var(--title);
+}
+
+/* ========================================
+   4. BASE STYLES
+   Estilos generales del documento
+======================================== */
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background text-text;
+        font-family: var(--font-body);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply text-foreground;
+        font-family: var(--font-heading);
+    }
+}
+
+/* ========================================
+   5. COMPONENT STYLES
+   Componentes reutilizables
+======================================== */
+
+@layer components {
+    .card {
+        @apply rounded-xl border border-border bg-card;
+    }
+
+    .section-container {
+        @apply mx-auto w-full max-w-7xl px-6;
+    }
+
+    .circle_btn {
+        @apply w-12 h-12 rounded-full bg-background border border-border shadow-md flex items-center justify-center hover:scale-105 transition-transform shrink-0;
+    }
+
+    .nav_btn {
+        @apply h-full flex items-center justify-center whitespace-nowrap rounded-full px-1.5 text-[11px] transition-colors sm:px-5 sm:text-sm;
+    }
+}

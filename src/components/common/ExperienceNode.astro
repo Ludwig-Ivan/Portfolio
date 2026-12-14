@@ -1,0 +1,52 @@
+---
+interface Props {
+    date: string;
+    rol: string;
+    description: string;
+    color: "coral" | "orange" | "teal";
+}
+
+const { date, rol, description, color } = Astro.props;
+
+const COLORS = {
+    coral: {
+        backgroundNode: "bg-brand-coral",
+        textDate: "text-brand-coral",
+    },
+    orange: {
+        backgroundNode: "bg-brand-orange",
+        textDate: "text-brand-orange",
+    },
+    teal: {
+        backgroundNode: "bg-brand-teal-strong dark:bg-brand-teal",
+        textDate: "text-brand-teal-strong dark:text-brand-teal",
+    },
+};
+
+const selectedColor = COLORS[color];
+---
+
+<div
+    class="relative group origin-bottom-left hover:scale-125 hover:translate-x-1.25 transition-transform"
+>
+    <span
+        class:list={[
+            "absolute -left-5.75 top-1.5 w-3.5 h-3.5 rounded-full",
+            selectedColor.backgroundNode,
+            "ring-4 ring-light-surface dark:ring-dark-surface",
+        ]}></span>
+
+    <span
+        class:list={[
+            "text-xs font-bold",
+            selectedColor.textDate,
+            "uppercase tracking-wider",
+        ]}>{date}</span
+    >
+    <h3 class="text-base font-bold text-light-title dark:text-white mt-0.5">
+        {rol}
+    </h3>
+    <p class="text-xs text-light-text dark:text-dark-text mt-1">
+        {description}
+    </p>
+</div>

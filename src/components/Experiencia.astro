@@ -1,0 +1,53 @@
+---
+import TechItem from "./common/TechItem.astro";
+import ExperienceNode from "./common/ExperienceNode.astro";
+
+import { experience } from "../data/experience.ts";
+import { techs } from "../data/techs.ts";
+---
+
+<section id="experience" class="my-12 transition-colors scroll-mt-28 sm:my-24 sm:scroll-mt-32">
+    <h2
+        class="text-2xl sm:text-3xl font-extrabold font-heading text-light-title dark:text-white tracking-tight"
+    >
+        Formación académica
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="p-0 md:col-span-6 sm:p-8">
+            <div
+                class="relative pl-6 space-y-8 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-gray-300 dark:before:bg-gray-700"
+            >
+                {experience.map((exp) => <ExperienceNode {...exp} />)}
+            </div>
+        </div>
+
+        <div class="p-0 sm:p-6 md:col-span-6 flex flex-col justify-start">
+            <h3 class="text-lg font-bold text-light-title dark:text-white mb-4">
+                Mi enfoque de desarrollo
+            </h3>
+            <p class="text-title/70 text-sm sm:text-base leading-relaxed">
+                Construir software implica tomar decisiones que afectan tanto su
+                funcionamiento como su evolución conforme el paso del tiempo.
+                <br />
+                <br />
+                Por eso, procuro comprender primero el <span
+                    class="text-brand-coral font-bold">problema</span
+                >, modelar los datos y definir las <span class="text-brand-orange font-bold"
+                    >responsabilidades</span
+                > de cada servicio antes de elegir las <span class="text-brand-teal font-bold transition-all"
+                    >tecnologías</span
+                >, buscando una estructura mantenible y fácil de probar.
+            </p>
+        </div>
+    </div>
+    <div class="my-10 flex flex-col justify-start">
+        <h3 class="text-lg font-bold text-light-title dark:text-white mb-4">
+            Tecnologías
+        </h3>
+
+        <div class="grid grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-4">
+            {techs.map((tech) => <TechItem {...tech} />)}
+        </div>
+    </div>
+</section>

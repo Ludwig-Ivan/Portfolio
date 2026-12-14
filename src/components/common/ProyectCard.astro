@@ -1,0 +1,245 @@
+---
+import { Image, X, ChevronLeft, ChevronRight } from "@lucide/astro";
+
+interface Props {
+    name_proyect: string;
+    subtitle_proyect: string;
+    description: string;
+    color: "coral" | "orange" | "teal";
+    tags?: string[];
+    images?: string[];
+}
+
+const {
+    name_proyect,
+    subtitle_proyect,
+    description,
+    color,
+    tags,
+    images = [],
+} = Astro.props;
+
+const COLORS = {
+    coral: {
+        borderHoverCard: "hover:border-brand-coral",
+        backgroundCard: "bg-brand-coral",
+        backgroundHoverCard: "bg-brand-coral/10",
+        backgroundTag: "bg-brand-coral/20",
+    },
+    orange: {
+        borderHoverCard: "hover:border-brand-orange",
+        backgroundCard: "bg-brand-orange",
+        backgroundHoverCard: "bg-brand-orange/10",
+        backgroundTag: "bg-brand-orange/20",
+    },
+    teal: {
+        borderHoverCard:
+            "hover:border-brand-teal-strong dark:hover:border-brand-teal",
+        backgroundCard: "bg-brand-teal-strong dark:bg-brand-teal",
+        backgroundHoverCard: "bg-brand-teal-strong/10 dark:bg-brand-teal/10",
+        backgroundTag: "bg-brand-teal/20",
+    },
+};
+
+const selectedColor = COLORS[color];
+---
+
+<div
+    class:list={[
+        "bg-light-card dark:bg-dark-card rounded-2xl border",
+        "border-light-border dark:border-dark-border",
+        "overflow-hidden shadow-lg",
+        selectedColor.borderHoverCard,
+        "transition-all group",
+    ]}
+>
+    <div
+        class="aspect-[16/9] bg-gray-300 dark:bg-gray-700 flex items-center justify-center relative overflow-hidden md:aspect-auto md:h-[30%] md:hover:h-full transition-all"
+    >
+        <div
+            class:list={[
+                "absolute inset-0 pointer-events-none",
+                selectedColor.backgroundHoverCard,
+                "opacity-0 group-hover:opacity-100 transition-opacity",
+            ]}
+        >
+        </div>
+
+        {
+            images.length > 0 ? (
+                <button
+                    type="button"
+                    data-open-gallery
+                    data-images={JSON.stringify(images)}
+                    aria-label={`Ver galería de ${name_proyect}`}
+                    class="absolute inset-0 w-full h-full cursor-zoom-in"
+                >
+                    <img
+                        src={images[0]}
+                        alt={`Portada de ${name_proyect}`}
+                        class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                        loading="lazy"
+                    />
+
+                    <span class="absolute bottom-3 right-3 bg-black/60 text-white text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
+                        Ver galería ({images.length})
+                    </span>
+                </button>
+            ) : (
+                <Image class="w-10 h-10 text-gray-400 group-hover:scale-110 transition-transform" />
+            )
+        }
+    </div>
+
+    <div class="p-5 space-y-2">
+        <div class="flex justify-between items-start">
+            <h3 class="font-bold text-lg text-light-title dark:text-white">
+                {name_proyect}
+            </h3>
+
+            <span
+                class:list={[
+                    "w-2.5 h-2.5 rounded-full",
+                    selectedColor.backgroundCard,
+                ]}></span>
+        </div>
+
+        <h4
+            class="font-semibold pb-2 italic text-[15px] dark:text-gray-400 text-gray-600"
+        >
+            {subtitle_proyect}
+        </h4>
+
+        <p class="text-sm sm:text-xs text-light-text dark:text-dark-text">
+            {description}
+        </p>
+
+        {
+            tags && tags.length > 0 && (
+                <div class="flex flex-wrap gap-2 pt-2">
+                    {tags.map((tag) => (
+                        <span
+                            class:list={[
+                                "text-xs px-2 py-1 font-bold rounded-full text-gray-600 dark:text-gray-300",
+                                selectedColor.backgroundTag,
+                            ]}
+                        >
+                            {tag}
+                        </span>
+                    ))}
+                </div>
+            )
+        }
+    </div>
+
+    {
+        images.length > 0 && (
+            <dialog
+                data-gallery-dialog
+                aria-label={`Galería de ${name_proyect}`}
+                class="fixed inset-0 m-auto w-full h-full max-w-none max-h-none bg-transparent p-0 backdrop:bg-black/90"
+            >
+                <div
+                    data-dialog-content
+                    class="relative w-full h-full flex items-center justify-center p-2 sm:p-4"
+                >
+                    <button
+                        type="button"
+                        data-close
+                        aria-label="Cerrar galería"
+                        class="absolute top-4 right-4 z-20 text-white hover:text-gray-300 transition-colors sm:top-5 sm:right-5"
+                    >
+                        <X size={30} />
+                    </button>
+
+                    <button
+                        type="button"
+                        data-prev
+                        aria-label="Imagen anterior"
+                        class="absolute left-1 sm:left-3 md:left-8 z-20 text-white hover:text-gray-300 transition-colors"
+                    >
+                        <ChevronLeft size={40} />
+                    </button>
+
+                    <img
+                        data-preview
+                        src={images[0]}
+                        alt={name_proyect}
+                        class="max-w-[92vw] sm:max-w-[85vw] max-h-[85vh] object-contain rounded-lg select-none"
+                    />
+
+                    <button
+                        type="button"
+                        data-next
+                        aria-label="Imagen siguiente"
+                        class="absolute right-1 sm:right-3 md:right-8 z-20 text-white hover:text-gray-300 transition-colors"
+                    >
+                        <ChevronRight size={40} />
+                    </button>
+
+                    <span
+                        data-counter
+                        class="absolute bottom-5 text-white text-sm"
+                    >
+                        1 / {images.length}
+                    </span>
+                </div>
+            </dialog>
+        )
+    }
+</div>
+
+<script>
+    document
+        .querySelectorAll<HTMLDialogElement>("[data-gallery-dialog]")
+        .forEach((dialog) => {
+            const gallery = dialog.closest(".group")!;
+
+            const trigger = gallery.querySelector<HTMLButtonElement>(
+                "[data-open-gallery]",
+            );
+            const preview =
+                dialog.querySelector<HTMLImageElement>("[data-preview]")!;
+            const counter = dialog.querySelector("[data-counter]")!;
+            const content = dialog.querySelector("[data-dialog-content]");
+
+            const images: string[] = JSON.parse(
+                trigger?.dataset.images ?? "[]",
+            );
+
+            if (!trigger || images.length === 0) return;
+
+            let currentIndex = 0;
+
+            function showImage(index: number) {
+                currentIndex = (index + images.length) % images.length;
+                preview.src = images[currentIndex];
+                counter.textContent = `${currentIndex + 1} / ${images.length}`;
+            }
+
+            trigger.addEventListener("click", () => {
+                showImage(0);
+                dialog.showModal();
+            });
+
+            dialog
+                .querySelector("[data-close]")
+                ?.addEventListener("click", () => dialog.close());
+
+            dialog
+                .querySelector("[data-prev]")
+                ?.addEventListener("click", () => showImage(currentIndex - 1));
+            dialog
+                .querySelector("[data-next]")
+                ?.addEventListener("click", () => showImage(currentIndex + 1));
+
+            dialog.addEventListener("click", (event) => {
+                if (event.target === content) dialog.close();
+            });
+
+            dialog.addEventListener("keydown", (event) => {
+                if (event.key === "ArrowLeft") showImage(currentIndex - 1);
+                if (event.key === "ArrowRight") showImage(currentIndex + 1);
+            });
+        });
+</script>

@@ -1,0 +1,43 @@
+---
+import "../styles/global.css";
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const {
+    title,
+    description = "Portafolio de Ludwig Ortiz, desarrollador backend enfocado en APIs REST, bases de datos y arquitectura de software.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="dark">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta name="theme-color" content="#121a1d" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={description} />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>
+
+<script is:inline>
+    const theme = localStorage.getItem("theme") || "dark";
+
+    document.documentElement.classList.remove("light", "dark");
+
+    document.documentElement.classList.add(
+        theme === "light" ? "light" : "dark",
+    );
+</script>
+<script>
+    import "../scripts/theme.ts";
+</script>

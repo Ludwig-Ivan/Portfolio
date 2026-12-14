@@ -1,0 +1,144 @@
+---
+import { X, ChevronLeft, ChevronRight } from "@lucide/astro";
+
+interface Props {
+    images: string[];
+    alt?: string;
+}
+
+const { images, alt = "Imagen del proyecto" } = Astro.props;
+---
+
+<div class="gallery">
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <button
+            type="button"
+            class="overflow-hidden rounded-xl cursor-zoom-in"
+            aria-label={`Ver imagen`}
+        >
+            <img
+                src={images[0]}
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+            />
+        </button>
+    </div>
+
+    <dialog
+        class="lightbox fixed inset-0 m-auto bg-transparent
+               backdrop:bg-black/90 p-0 max-w-none max-h-none
+               w-full h-full"
+    >
+        <div
+            class="relative w-full h-full flex items-center justify-center p-4"
+        >
+            <!-- Cerrar -->
+            <button
+                type="button"
+                class="absolute top-5 right-5 z-20 text-white
+                       hover:text-gray-300"
+                data-close
+                aria-label="Cerrar galería"
+            >
+                <X size={30} />
+            </button>
+
+            <!-- Anterior -->
+            <button
+                type="button"
+                class="absolute left-3 md:left-8 z-20 text-white
+                       hover:text-gray-300"
+                data-prev
+                aria-label="Imagen anterior"
+            >
+                <ChevronLeft size={40} />
+            </button>
+
+            <!-- Imagen principal -->
+            <img
+                data-preview
+                src={images[0]}
+                alt={alt}
+                class="max-w-[85vw] max-h-[85vh] object-contain"
+            />
+
+            <!-- Siguiente -->
+            <button
+                type="button"
+                class="absolute right-3 md:right-8 z-20 text-white
+                       hover:text-gray-300"
+                data-next
+                aria-label="Imagen siguiente"
+            >
+                <ChevronRight size={40} />
+            </button>
+
+            <!-- Contador -->
+            <span data-counter class="absolute bottom-5 text-white text-sm">
+                1 / {images.length}
+            </span>
+        </div>
+    </dialog>
+</div>
+
+<script>
+    document.querySelectorAll(".gallery").forEach((gallery) => {
+        const dialog = gallery.querySelector("dialog")!;
+        // const preview =
+        //     gallery.querySelector<HTMLImageElement>("[data-preview]")!;
+        // const counter = gallery.querySelector("[data-counter]")!;
+        // const thumbnails = Array.from(
+        //     gallery.querySelectorAll<HTMLButtonElement>("[data-image-index]"),
+        // );
+
+        const images = thumbnails.map(
+            (button) => button.querySelector("img")!.src,
+        );
+
+        let currentIndex = 0;
+
+        function showImage(index: number) {
+            currentIndex = (index + images.length) % images.length;
+
+            preview.src = images[currentIndex];
+            counter.textContent = `${currentIndex + 1} / ${images.length}`;
+        }
+
+        thumbnails.forEach((button, index) => {
+            button.addEventListener("click", () => {
+                showImage(index);
+                dialog.showModal();
+            });
+        });
+
+        gallery.querySelector("[data-close]")?.addEventListener("click", () => {
+            dialog.close();
+        });
+
+        gallery.querySelector("[data-prev]")?.addEventListener("click", () => {
+            showImage(currentIndex - 1);
+        });
+
+        gallery.querySelector("[data-next]")?.addEventListener("click", () => {
+            showImage(currentIndex + 1);
+        });
+
+        // Cerrar al hacer clic fuera de la imagen
+        dialog.addEventListener("click", (event) => {
+            if (event.target === dialog) {
+                dialog.close();
+            }
+        });
+
+        // Navegación con teclado
+        dialog.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft") {
+                showImage(currentIndex - 1);
+            }
+
+            if (event.key === "ArrowRight") {
+                showImage(currentIndex + 1);
+            }
+        });
+    });
+</script>

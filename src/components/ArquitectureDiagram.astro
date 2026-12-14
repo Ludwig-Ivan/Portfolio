@@ -1,0 +1,480 @@
+---
+const icons = {
+    monitor:
+        '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    gateway:
+        '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
+    server: '<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/>',
+    sparkles:
+        '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>',
+    database:
+        '<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>',
+    cloud: '<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9a3.5 3.5 0 0 1 .5 6.97V18H7Z"/>',
+};
+
+const ui = {
+    surface: "bg-white dark:bg-dark-card",
+    node: "group flex items-center gap-3 rounded-xl border px-4 py-2.5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-black/40",
+    title: "text-xs font-semibold text-slate-800 dark:text-slate-100",
+    sub: "text-[10px] text-slate-500 dark:text-slate-400",
+    iconBox:
+        "icon-box grid size-8 shrink-0 place-items-center rounded-lg ring-1 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none",
+    line: "line bg-slate-300 dark:bg-slate-600",
+    lineFiles: "line bg-orange-300 dark:bg-orange-800",
+    arrow: "arrow border-t-slate-300 dark:border-t-slate-600",
+    arrowFiles: "arrow border-t-orange-300 dark:border-t-orange-800",
+    tag: "tag rounded-md border border-slate-200 px-1.5 py-0.5 font-mono text-[9px] text-slate-500 dark:border-dark-border dark:text-slate-400",
+    forkLine:
+        "border-slate-300 bg-slate-300 dark:border-slate-600 dark:bg-slate-600",
+    dot: "flow-dot bg-teal-600 dark:bg-teal-400",
+};
+
+const tones = {
+    cyan: {
+        border: "border-slate-200 hover:border-slate-300 dark:border-dark-border dark:hover:border-slate-600",
+        icon: "bg-cyan-50 text-cyan-600 ring-cyan-200 dark:bg-cyan-500/10 dark:text-cyan-400 dark:ring-cyan-500/25",
+    },
+    emerald: {
+        border: "border-emerald-200 hover:border-emerald-400 dark:border-emerald-900/70 dark:hover:border-emerald-700",
+        icon: "bg-emerald-50 text-emerald-600 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-500/25",
+    },
+    sky: {
+        border: "border-sky-200 hover:border-sky-400 dark:border-sky-900/70 dark:hover:border-sky-700",
+        icon: "bg-sky-50 text-sky-600 ring-sky-200 dark:bg-sky-500/10 dark:text-sky-400 dark:ring-sky-500/25",
+        badge: "bg-sky-50 text-sky-700 ring-1 ring-sky-200/70 dark:bg-sky-500/10 dark:text-sky-300 dark:ring-sky-500/20",
+    },
+    violet: {
+        border: "border-violet-200 hover:border-violet-400 dark:border-violet-900/70 dark:hover:border-violet-700",
+        icon: "bg-violet-50 text-violet-600 ring-violet-200 dark:bg-violet-500/10 dark:text-violet-400 dark:ring-violet-500/25",
+        badge: "bg-violet-50 text-violet-700 ring-1 ring-violet-200/70 dark:bg-violet-500/10 dark:text-violet-300 dark:ring-violet-500/20",
+    },
+    orange: {
+        border: "border-orange-200 hover:border-orange-400 dark:border-orange-900/70 dark:hover:border-orange-700",
+        icon: "bg-orange-50 text-orange-600 ring-orange-200 dark:bg-orange-500/10 dark:text-orange-400 dark:ring-orange-500/25",
+        badge: "bg-orange-50 text-orange-700 ring-1 ring-orange-200/70 dark:bg-orange-500/10 dark:text-orange-300 dark:ring-orange-500/20",
+    },
+};
+
+const services = [
+    {
+        name: "Spring Boot",
+        role: "Core",
+        icon: icons.server,
+        tone: tones.sky,
+        protocol: "JDBC",
+    },
+    {
+        name: "FastAPI",
+        role: "IA",
+        icon: icons.sparkles,
+        tone: tones.violet,
+        protocol: "SQL",
+    },
+    {
+        name: "Spring Boot",
+        role: "Files",
+        icon: icons.folder,
+        tone: tones.orange,
+        protocol: "S3 API",
+        files: true,
+    },
+];
+
+const branches = ["left", "center", "right"] as const;
+---
+
+<figure
+    class="arch relative w-full overflow-hidden rounded-2xl p-5 sm:p-6"
+    aria-label="Diagrama de arquitectura del sistema"
+>
+    <div class="relative">
+        <p
+            class="mb-2 text-center text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500"
+        >
+            STEPIA
+        </p>
+        <div class="flex justify-center">
+            <div class:list={[ui.node, ui.surface, tones.cyan.border]}>
+                <span class:list={[ui.iconBox, tones.cyan.icon]}>
+                    <svg viewBox="0 0 24 24" set:html={icons.monitor} />
+                </span>
+                <div class="text-left">
+                    <p class={ui.title}>React</p>
+                    <p class={ui.sub}>SPA · Frontend</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="connector">
+            <span class={ui.line}></span>
+            <span class:list={[ui.dot, "flow-seg-1"]} aria-hidden="true"></span>
+            <span class:list={[ui.tag, ui.surface]}>HTTPS</span>
+            <span class={ui.arrow}></span>
+        </div>
+
+        <div class="flex justify-center">
+            <div class:list={[ui.node, ui.surface, tones.emerald.border]}>
+                <span class:list={[ui.iconBox, tones.emerald.icon]}>
+                    <svg viewBox="0 0 24 24" set:html={icons.gateway} />
+                </span>
+                <div class="text-left">
+                    <p class={ui.title}>Nginx</p>
+                    <p class={ui.sub}>Reverse proxy · TLS</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fork" aria-hidden="true">
+            <span class:list={["fork-stem", ui.forkLine]}></span>
+            <span class:list={["fork-bar", ui.forkLine, "bg-transparent!"]}
+            ></span>
+            <span class:list={["fork-mid", ui.forkLine]}></span>
+            {
+                branches.map((b) => (
+                    <span class:list={[ui.dot, `flow-fork-${b}`]} />
+                ))
+            }
+        </div>
+
+        <div class="cols">
+            {
+                services.map((s) => (
+                    <div class="flex flex-col items-center">
+                        <span class={ui.arrow} />
+                        <div
+                            class:list={[
+                                "group relative flex w-full flex-col items-center gap-2 rounded-xl border px-2 py-3 text-center shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-black/40",
+                                ui.surface,
+                                s.tone.border,
+                            ]}
+                        >
+                            <span class:list={[ui.iconBox, s.tone.icon]}>
+                                <svg viewBox="0 0 24 24" set:html={s.icon} />
+                            </span>
+                            <p
+                                class:list={[
+                                    ui.title,
+                                    "text-[11px] leading-tight sm:text-xs",
+                                ]}
+                            >
+                                {s.name}
+                            </p>
+                            <span
+                                class:list={[
+                                    "rounded-full px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider sm:text-[10px]",
+                                    s.tone.badge,
+                                ]}
+                            >
+                                {s.role}
+                            </span>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+
+        <div class="cols">
+            {
+                services.map((s) => (
+                    <div class="connector">
+                        <span class={s.files ? ui.lineFiles : ui.line} />
+                        <span
+                            class:list={[ui.dot, "flow-seg-3"]}
+                            aria-hidden="true"
+                        />
+                        <span class:list={[ui.tag, ui.surface]}>
+                            {s.protocol}
+                        </span>
+                        <span class={s.files ? ui.arrowFiles : ui.arrow} />
+                    </div>
+                ))
+            }
+        </div>
+
+        <div class="cols">
+            <div
+                class:list={[
+                    ui.node,
+                    ui.surface,
+                    tones.sky.border,
+                    "col-span-2 justify-center",
+                ]}
+            >
+                <span class:list={[ui.iconBox, tones.sky.icon]}>
+                    <svg viewBox="0 0 24 24" set:html={icons.database} />
+                </span>
+                <div class="text-left">
+                    <p class={ui.title}>PostgreSQL</p>
+                    <p class={ui.sub}>Base de datos relacional</p>
+                </div>
+            </div>
+
+            <div
+                class:list={[
+                    ui.node,
+                    ui.surface,
+                    tones.orange.border,
+                    "justify-center",
+                ]}
+            >
+                <span class:list={[ui.iconBox, tones.orange.icon]}>
+                    <svg viewBox="0 0 24 24" set:html={icons.cloud} />
+                </span>
+                <div class="text-left">
+                    <p class={ui.title}>R2</p>
+                    <p class:list={[ui.sub, "hidden sm:block"]}>
+                        Object storage
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</figure>
+
+<style>
+    .arch {
+        --flow-duration: 9s;
+        --gap: 0.5rem;
+        --col-center: calc((100% - 2 * var(--gap)) / 6);
+    }
+    @media (min-width: 40rem) {
+        .arch {
+            --gap: 0.75rem;
+        }
+    }
+
+    .cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--gap);
+    }
+
+    .icon-box svg {
+        width: 1rem;
+        height: 1rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .connector {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 0.5rem;
+    }
+    .line {
+        position: absolute;
+        inset-block: 0;
+        left: 50%;
+        width: 1px;
+        transform: translateX(-50%);
+    }
+    .tag {
+        position: relative;
+        z-index: 10;
+        margin-bottom: 0.5rem;
+    }
+    .arrow {
+        position: relative;
+        display: block;
+        flex-shrink: 0;
+        width: 0;
+        height: 0;
+        border-inline: 4px solid transparent;
+        border-top-width: 5px;
+        border-top-style: solid;
+    }
+
+    .fork {
+        position: relative;
+        width: 100%;
+        height: 2rem;
+    }
+    .fork-stem,
+    .fork-mid,
+    .fork-bar {
+        position: absolute;
+    }
+    .fork-stem,
+    .fork-mid {
+        left: 50%;
+        width: 1px;
+        transform: translateX(-50%);
+    }
+    .fork-stem {
+        top: 0;
+        height: 0.75rem;
+    }
+    .fork-mid {
+        top: 0.75rem;
+        bottom: 0;
+    }
+    .fork-bar {
+        top: 0.75rem;
+        bottom: 0;
+        left: var(--col-center);
+        right: var(--col-center);
+        border-width: 1px 1px 0;
+        border-style: solid;
+        border-radius: 0.5rem 0.5rem 0 0;
+    }
+
+    .flow-dot {
+        pointer-events: none;
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 0.375rem;
+        height: 0.375rem;
+        border-radius: 9999px;
+        opacity: 0;
+        transform: translate(-50%, -50%);
+        animation-duration: var(--flow-duration);
+        animation-iteration-count: infinite;
+        animation-timing-function: linear;
+    }
+
+    .flow-seg-1 {
+        animation-name: flow-seg-1;
+    }
+    .flow-fork-left {
+        animation-name: flow-fork-left;
+    }
+    .flow-fork-center {
+        animation-name: flow-fork-center;
+    }
+    .flow-fork-right {
+        animation-name: flow-fork-right;
+    }
+    .flow-seg-3 {
+        animation-name: flow-seg-3;
+    }
+
+    @keyframes flow-seg-1 {
+        0% {
+            top: 0%;
+            opacity: 0;
+        }
+        2% {
+            opacity: 1;
+        }
+        23% {
+            opacity: 1;
+        }
+        25%,
+        100% {
+            top: 100%;
+            opacity: 0;
+        }
+    }
+
+    @keyframes flow-fork-left {
+        0%,
+        28% {
+            left: 50%;
+            top: 0;
+            opacity: 0;
+        }
+        29% {
+            opacity: 1;
+        }
+        33% {
+            left: 50%;
+            top: 0.75rem;
+        }
+        50% {
+            left: var(--col-center);
+            top: 0.75rem;
+        }
+        57% {
+            opacity: 1;
+        }
+        58%,
+        100% {
+            left: var(--col-center);
+            top: 2rem;
+            opacity: 0;
+        }
+    }
+    @keyframes flow-fork-center {
+        0%,
+        28% {
+            left: 50%;
+            top: 0;
+            opacity: 0;
+        }
+        29% {
+            opacity: 1;
+        }
+        33% {
+            top: 0.75rem;
+        }
+        57% {
+            opacity: 1;
+        }
+        58%,
+        100% {
+            left: 50%;
+            top: 2rem;
+            opacity: 0;
+        }
+    }
+    @keyframes flow-fork-right {
+        0%,
+        28% {
+            left: 50%;
+            top: 0;
+            opacity: 0;
+        }
+        29% {
+            opacity: 1;
+        }
+        33% {
+            left: 50%;
+            top: 0.75rem;
+        }
+        50% {
+            left: calc(100% - var(--col-center));
+            top: 0.75rem;
+        }
+        57% {
+            opacity: 1;
+        }
+        58%,
+        100% {
+            left: calc(100% - var(--col-center));
+            top: 2rem;
+            opacity: 0;
+        }
+    }
+
+    @keyframes flow-seg-3 {
+        0%,
+        60% {
+            top: 0%;
+            opacity: 0;
+        }
+        62% {
+            opacity: 1;
+        }
+        83% {
+            opacity: 1;
+        }
+        88%,
+        100% {
+            top: calc(100% - 0.5rem);
+            opacity: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .flow-dot {
+            display: none;
+        }
+    }
+</style>
