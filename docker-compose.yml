@@ -1,0 +1,12 @@
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ludwig-portfolio:local
+    ports:
+      # http://localhost:8080 -> puerto interno 10000
+      - "8080:10000"
+    environment:
+      PORT: "10000"
+    restart: unless-stopped
